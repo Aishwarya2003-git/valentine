@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cute Valentine</title>
+
+    <style>
+        body {
+            background-color: #ffd6e8;
+            text-align: center;
+            font-family: "Comic Sans MS", Arial, sans-serif;
+            margin-top: 100px;
+        }
+
+        h1 {
+            color: #ff4d88;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 18px;
+            margin: 15px;
+            cursor: pointer;
+            border-radius: 20px;
+            border: none;
+        }
+
+        #yesBtn {
+            background-color: #ff4d88;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: white;
+            color: #ff4d88;
+            border: 2px solid #ff4d88;
+        }
+
+        #message {
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+            min-height: 40px;
+        }
+
+        /* Dolls container */
+        #dolls {
+            margin-top: 40px;
+            font-size: 60px;
+            display: none;
+            position: relative;
+            height: 80px;
+        }
+
+        .doll {
+            position: absolute;
+            transition: all 1s ease;
+        }
+
+        #doll1 {
+            left: 0;
+        }
+
+        #doll2 {
+            right: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>💌 Will you be my Valentine? 💌</h1>
+
+    <button id="yesBtn" onclick="showYes()">Yes 🥰</button>
+    <button id="noBtn" onclick="showNo()">No 🥺</button>
+
+    <div id="message"></div>
+
+    <div id="dolls">
+        <div id="doll1" class="doll">🧸</div>
+        <div id="doll2" class="doll">🧸</div>
+    </div>
+
+    <script>
+        let noCount = 0;
+
+        const noMessages = [
+            "Aww… oppuko cutu🥺💔",
+            "please don't break my heart husband🧸",
+            "please my baby🥹",
+            "ohh that hurts 💔🐻",
+            "pleacheeeee😢💗"
+        ];
+
+        function showYes() {
+            const msg = document.getElementById("message");
+            msg.style.color = "#ff4d88";
+            msg.innerHTML = "YAYYY!! 💕 Come hereee 🥰";
+
+            const dolls = document.getElementById("dolls");
+            dolls.style.display = "block";
+
+            // Move dolls closer (kiss)
+            document.getElementById("doll1").style.left = "40%";
+            document.getElementById("doll2").style.right = "40%";
+
+            // Add kiss after they meet
+            setTimeout(() => {
+                msg.innerHTML = "💋 Mwahhh! Best Valentine ever 💖";
+            }, 1000);
+        }
+
+        function showNo() {
+            const msg = document.getElementById("message");
+            msg.style.color = "#cc3366";
+
+            if (noCount < noMessages.length) {
+                msg.innerHTML = noMessages[noCount];
+                noCount++;
+            } else {
+                msg.innerHTML = "po inka adaganu😭💔";
+            }
+        }
+    </script>
+
+</body>
+</html>
